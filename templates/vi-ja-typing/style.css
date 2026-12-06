@@ -1,0 +1,75 @@
+.card {
+  --ks-bg: #f4f5f8; --ks-surface: #ffffff; --ks-text: #202638;
+  --ks-muted: #697287; --ks-line: #e7eaf1; --ks-soft: #f5f6fa;
+  --ks-accent: #596ac8; --ks-good: #28714a; --ks-good-bg: #edf6ef;
+  --ks-bad: #b34f4c; --ks-bad-bg: #fcf0ee;
+  margin: 0; padding: 32px 20px; background: var(--ks-bg); color: var(--ks-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", "Hiragino Kaku Gothic Pro", Meiryo, sans-serif;
+  font-size: 17px; line-height: 1.65; text-align: center; -webkit-text-size-adjust: 100%;
+}
+.nightMode, .night_mode, .night-mode {
+  --ks-bg: #171b24; --ks-surface: #202632; --ks-text: #edf0f8;
+  --ks-muted: #a3adc2; --ks-line: #333d4f; --ks-soft: #282f3f;
+  --ks-accent: #a3afff; --ks-good: #9ed4b2; --ks-good-bg: #263a31;
+  --ks-bad: #efa9a5; --ks-bad-bg: #402d31;
+}
+.kaishi, .kaishi * { box-sizing: border-box; }
+.kaishi {
+  width: 100%; max-width: 600px; margin: 0 auto;
+  border: 1px solid var(--ks-line); border-radius: 22px;
+  background: var(--ks-surface); color: var(--ks-text); overflow-wrap: anywhere;
+}
+.kaishi [hidden] { display: none !important; }
+.kaishi-content { padding: 34px 38px; }
+.kaishi p { margin: 0; }
+.kaishi-sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+#kaishi-question .kaishi-content { padding-top: 52px; padding-bottom: 30px; }
+.kaishi-meaning { margin: 0 0 34px; font-size: 32px; line-height: 1.5; font-weight: 600; letter-spacing: -.6px; }
+.kaishi-input center { display: block; }
+.kaishi input#typeans {
+  display: block; width: 100%; max-width: 100%; min-height: 60px; padding: 13px 18px;
+  border: 1px solid var(--ks-line); border-radius: 13px;
+  background: var(--ks-soft); color: var(--ks-text);
+  font: inherit !important; font-size: 23px !important; text-align: center;
+}
+.kaishi input#typeans::placeholder { color: var(--ks-muted); font-size: 16px; }
+.kaishi input#typeans:focus { outline: 2px solid var(--ks-accent); outline-offset: 3px; }
+.kaishi-hint { margin-top: 20px; color: var(--ks-muted); font-size: 13px; }
+.kaishi-hint summary { display: list-item; width: fit-content; max-width: 100%; min-height: 40px; margin: 0 auto; padding: 9px 6px; cursor: pointer; }
+.kaishi-hint > div { margin-top: 8px; padding: 13px 16px; border-radius: 10px; background: var(--ks-soft); color: var(--ks-muted); font-size: 15px; }
+.kaishi-result { width: fit-content; max-width: 100%; margin: 0 auto 21px; font-size: 13px; }
+.kaishi-result strong { display: inline-block; border-radius: 999px; padding: 4px 13px; background: var(--ks-good-bg); color: var(--ks-good); font-weight: 500; }
+.kaishi-result p { margin-top: 8px; color: var(--ks-muted); font-size: 16px; }
+.kaishi-incorrect strong { background: var(--ks-bad-bg); color: var(--ks-bad); }
+.kaishi-word { font-size: 44px; line-height: 1.5; font-weight: 500; letter-spacing: 1px; }
+.kaishi-pronunciation { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.kaishi-reading { font-size: 22px; color: var(--ks-muted); }
+.kaishi-meaning-back { margin-top: 11px; font-size: 17px; color: var(--ks-muted); }
+.kaishi-audio { display: inline-flex; vertical-align: middle; align-items: center; justify-content: center; }
+.kaishi .replay-button { display: inline-flex; align-items: center; justify-content: center; color: var(--ks-accent); text-decoration: none; padding: 4px; }
+.kaishi .replay-button svg { width: 29px; height: 29px; }
+.kaishi .replay-button svg circle { fill: var(--ks-soft); stroke: none; }
+.kaishi .replay-button svg path { fill: var(--ks-accent); }
+.kaishi-picture { margin: 26px auto 0; }
+.kaishi-picture img { display: block; max-width: 100%; max-height: 215px; width: auto; height: auto; margin: 0 auto; border-radius: 12px; object-fit: contain; }
+.kaishi-example { margin-top: 28px; padding-top: 23px; border-top: 1px solid var(--ks-line); }
+.kaishi-sentence { font-size: 22px; line-height: 2.1; }
+.kaishi-sentence b { color: var(--ks-accent); font-weight: 500; }
+.kaishi-sentence ruby rt { color: var(--ks-muted); font-size: .55em; }
+.kaishi-sentence-meaning { margin: 5px 0 9px; color: var(--ks-muted); font-size: 15px; }
+.kaishi-native-comparison { overflow-wrap: anywhere; margin-bottom: 20px; }
+.kaishi #typeans { white-space: pre-wrap; }
+@media (max-width: 450px) {
+  .card { padding: 16px 10px; }
+  .kaishi { border-radius: 18px; }
+  .kaishi-content { padding: 27px 23px; }
+  #kaishi-question .kaishi-content { padding-top: 40px; padding-bottom: 24px; }
+  .kaishi-meaning { font-size: 28px; margin-bottom: 29px; }
+  .kaishi-word { font-size: 37px; }
+  .kaishi-reading { font-size: 20px; }
+  .kaishi-picture img { max-height: 180px; }
+  .kaishi-sentence { font-size: 20px; }
+}

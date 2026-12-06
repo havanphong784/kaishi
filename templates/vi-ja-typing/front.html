@@ -1,0 +1,50 @@
+<main class="kaishi" id="kaishi-question" data-study-key="{{Study Key}}">
+  <section class="kaishi-content">
+    <h1 class="kaishi-meaning" lang="vi">{{Word Meaning (VI)}}</h1>
+    <label class="kaishi-sr-only" for="typeans">Nhập từ tiếng Nhật</label>
+    <div class="kaishi-input">{{type:Word}}</div>
+    {{#Sentence Meaning (VI)}}
+    <details id="kaishi-hint" class="kaishi-hint"><summary>Gợi ý</summary><div lang="vi">{{Sentence Meaning (VI)}}</div></details>
+    {{/Sentence Meaning (VI)}}
+  </section>
+</main>
+<script>
+(function () {
+  var root = document.getElementById('kaishi-question');
+  if (!root) return;
+  var key = root.getAttribute('data-study-key');
+  var hint = document.getElementById('kaishi-hint');
+  var input = document.getElementById('typeans');
+  var record = { key: key, answer: '', hinted: false };
+  function save() {
+    window.__kaishiTyping = record;
+    try { sessionStorage.setItem('kaishi-vi-ja-answer', JSON.stringify(record)); } catch (error) {}
+  }
+  save();
+  if (hint) hint.addEventListener('toggle', function () {
+    if (hint.open) { record.hinted = true; save(); }
+  });
+  if (!input || input.tagName !== 'INPUT') return;
+  input.setAttribute('placeholder', 'Nhập tiếng Nhật…');
+  input.setAttribute('lang', 'ja');
+  input.setAttribute('autocomplete', 'off');
+  input.setAttribute('autocapitalize', 'off');
+  input.setAttribute('spellcheck', 'false');
+  input.setAttribute('aria-label', 'Nhập từ tiếng Nhật bằng kana hoặc kanji');
+  input.addEventListener('input', function () { record.answer = input.value; save(); });
+  input.addEventListener('change', function () { record.answer = input.value; save(); });
+  var composing = false;
+  input.addEventListener('compositionstart', function () { composing = true; });
+  input.addEventListener('compositionend', function () {
+    composing = false; record.answer = input.value; save();
+  });
+  ['keydown', 'keypress'].forEach(function (eventName) {
+    input.addEventListener(eventName, function (event) {
+      if (event.isComposing || composing || event.keyCode === 229) event.stopImmediatePropagation();
+    }, true);
+  });
+  setTimeout(function () {
+    if (document.getElementById('kaishi-question') === root && !document.getElementById('kaishi-answer')) input.focus();
+  }, 50);
+})();
+</script>

@@ -1,0 +1,70 @@
+<main class="kaishi" id="kaishi-answer" data-study-key="{{Study Key}}">
+  <section class="kaishi-content">
+    <div id="kaishi-result" class="kaishi-result" role="status" aria-live="polite" hidden>
+      <strong id="kaishi-result-label"></strong><p id="kaishi-your-answer"></p>
+    </div>
+    <div id="kaishi-native-comparison" class="kaishi-native-comparison">{{type:Word}}</div>
+    <div class="kaishi-solution">
+      <div id="kaishi-expected-word" class="kaishi-word" lang="ja">{{Word}}</div>
+      <div class="kaishi-pronunciation"><span id="kaishi-expected-reading" class="kaishi-reading" lang="ja">{{Word Reading}}</span><span class="kaishi-audio">{{Word Audio}}</span></div>
+      <div class="kaishi-meaning-back" lang="vi">{{Word Meaning (VI)}}</div>
+    </div>
+    {{#Picture}}<div class="kaishi-picture">{{Picture}}</div>{{/Picture}}
+    <div class="kaishi-example">
+      <div class="kaishi-sentence" lang="ja">{{furigana:Sentence Furigana}}</div>
+      <div class="kaishi-sentence-meaning" lang="vi">{{Sentence Meaning (VI)}}</div>
+      <div class="kaishi-audio">{{Sentence Audio}}</div>
+    </div>
+  </section>
+</main>
+<script>
+(function () {
+  var root = document.getElementById('kaishi-answer');
+  if (!root) return;
+  var key = root.getAttribute('data-study-key');
+  var nativeBox = document.getElementById('kaishi-native-comparison');
+  var record = window.__kaishiTyping;
+  if (!record || record.key !== key) {
+    try { record = JSON.parse(sessionStorage.getItem('kaishi-vi-ja-answer') || 'null'); } catch (error) { record = null; }
+  }
+  if (!record || record.key !== key || typeof record.answer !== 'string') record = null;
+  function fromNativeComparison() {
+    var answer = nativeBox.querySelector('#typeans');
+    if (!answer || answer.tagName === 'INPUT') return null;
+    if (!answer.querySelector('.typeGood, .typeBad, .typeMissed')) return '';
+    var typed = '', stopped = false;
+    function visit(node) {
+      if (stopped) return;
+      if (node.nodeType === 1) {
+        if (node.tagName === 'BR' || node.id === 'typearrow') { stopped = true; return; }
+        if (node.classList.contains('typeMissed')) return;
+      }
+      if (node.nodeType === 3) typed += node.nodeValue;
+      else for (var i = 0; i < node.childNodes.length; i++) visit(node.childNodes[i]);
+    }
+    visit(answer);
+    return typed;
+  }
+  var provided = record ? record.answer : fromNativeComparison();
+  if (provided === null) return;
+  function normalize(value) {
+    value = value.normalize ? value.normalize('NFKC') : value;
+    return value.trim().replace(/[ァ-ヶ]/g, function (character) {
+      return String.fromCharCode(character.charCodeAt(0) - 0x60);
+    });
+  }
+  var word = document.getElementById('kaishi-expected-word').textContent;
+  var reading = document.getElementById('kaishi-expected-reading').textContent;
+  var empty = !provided.trim();
+  var correct = !empty && [word, reading].some(function (expected) { return normalize(expected) === normalize(provided); });
+  var result = document.getElementById('kaishi-result');
+  var label = document.getElementById('kaishi-result-label');
+  result.className = 'kaishi-result ' + (correct ? 'kaishi-correct' : empty ? 'kaishi-unanswered' : 'kaishi-incorrect');
+  label.textContent = correct ? (record && record.hinted ? 'Đúng · có gợi ý' : 'Đúng') : empty ? '' : 'Chưa đúng';
+  var yourAnswer = document.getElementById('kaishi-your-answer');
+  yourAnswer.textContent = provided;
+  yourAnswer.hidden = correct || empty;
+  result.hidden = empty;
+  nativeBox.hidden = true;
+})();
+</script>
