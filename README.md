@@ -1,302 +1,188 @@
-**ANY OTHER DECK NOT MENTIONED ON THIS PAGE IS NOT AFFILIATED WITH ME, INCLUDING ANY AI OR PAID MODIFICATIONS.**
+# Kaishi — Việt → Nhật, nhập từ
 
-# Kaishi 1.5k
+Bộ thẻ Anki gồm **1.500 từ vựng**: xem nghĩa tiếng Việt, tự nhập từ tiếng Nhật bằng **kana hoặc kanji**, rồi đối chiếu đáp án. Mục tiêu là luyện nhớ và viết lại từ, thay vì chỉ lật thẻ để nhận diện.
 
-Welcome to the public repository for **Kaishi 1.5k**, a modern Anki deck made to introduce beginners to basic Japanese vocabulary. Kaishi 1.5k is highly modular and this page is dedicated to explaining various options you can use to change the deck to your liking. Here is what the front of the deck looks like:
+Đây là bản tùy chỉnh độc lập từ **Kaishi 1.5k v2.4.3**, không phải bản phát hành chính thức của tác giả Kaishi. Bản được hướng dẫn trong tài liệu này là **vi-ja-typing-v1.0.0**.
 
-<img src="https://github.com/donkuri/Kaishi/blob/main/pics/kaishi-front.png" alt="Front of a Card in Kaishi 1.5k" style="width: 100%; height: auto">
+**[Tải kaishi.apkg để học](https://github.com/havanphong784/kaishi/releases/download/vi-ja-typing-v1.0.0/kaishi.apkg)** · [Trang phát hành](https://github.com/havanphong784/kaishi/releases/tag/vi-ja-typing-v1.0.0) · [Hướng dẫn kỹ thuật](README-kaishi-nhap-tu.md)
 
-As you can see, both the word and the sentences are there but the word is highlighted in the sentence, making it easy to immediately isolate the important information. Once the word is known well, reviewing is faster because the word appears first. Here is the backside of the default deck:
+## Mục lục
 
-<img src="https://github.com/donkuri/Kaishi/blob/main/pics/kaishi-back.png" alt="Back of a Card in Kaishi 1.5k" style="width: 100%; height: auto">
+- [Bộ thẻ có gì?](#bộ-thẻ-có-gì)
+- [Giao diện](#giao-diện)
+- [Tải đúng tệp](#tải-đúng-tệp)
+- [Cài đặt và import](#cài-đặt-và-import)
+- [Cách học](#cách-học)
+- [Quy tắc kiểm tra đáp án](#quy-tắc-kiểm-tra-đáp-án)
+- [Cập nhật và giữ lịch ôn](#cập-nhật-và-giữ-lịch-ôn)
+- [Điện thoại và AnkiWeb](#điện-thoại-và-ankiweb)
+- [Xử lý lỗi thường gặp](#xử-lý-lỗi-thường-gặp)
+- [Mã nguồn và tùy chỉnh](#mã-nguồn-và-tùy-chỉnh)
+- [Phạm vi kiểm thử và giới hạn](#phạm-vi-kiểm-thử-và-giới-hạn)
+- [Nguồn và ghi công](#nguồn-và-ghi-công)
 
-Contrary to most other Core-type decks, here furigana gives the reading of the word, with the meaning right below. Audio for the word and for the sentence are then available for you. If you would like, you can also add pitch accent, see below. If there are notes related to that specifc card, they are displayed down below.
+## Bộ thẻ có gì?
 
-[If you are new to Japanese or immersion, please read the guide first.](https://donkuri.github.io/learn-japanese/guide/)
+| Thành phần | Nội dung |
+| --- | --- |
+| Chiều học | Nghĩa tiếng Việt → nhập từ tiếng Nhật |
+| Số lượng | 1.500 note, mỗi note có một thẻ luyện từ |
+| Đáp án | Chấp nhận từ đích hoặc cách đọc của chính từ đó |
+| Mặt trước | Nghĩa Việt, ô nhập, gợi ý nghĩa câu ví dụ |
+| Mặt sau | Kết quả đối chiếu, từ, cách đọc, nghĩa Việt, hình, câu ví dụ và âm thanh |
+| Hình minh họa | Hiện trực tiếp ở mặt sau, không cần bấm mở |
+| Giao diện | Bố cục co giãn theo màn hình, có màu cho chế độ sáng và tối |
+| Âm thanh | Có ở mặt sau, tránh lộ cách đọc trước khi trả lời |
+| Dữ liệu gốc | Giữ các trường tiếng Nhật, tiếng Anh, hình, âm thanh, ghi chú và dữ liệu pitch accent |
+| Học ngoại tuyến | Không cần mạng sau khi tải và import; không cần add-on |
 
-### Table of contents
+Ghi chú gốc và dữ liệu pitch accent vẫn nằm trong note để tra cứu ở **Browse**, nhưng không được đưa lên giao diện học mặc định.
 
-- [Where do I get the deck?](#where-do-i-get-the-deck)
-- [How do I use this deck?](#how-do-i-use-this-deck)
-- [Other related decks](#other-related-decks)
-- [What options are available for the deck?](#what-options-are-available-for-the-deck)
-- [I don't like the images!](#i-dont-like-the-images)
-- [I don't like having sentences always on!](#i-dont-like-having-sentences-always-on)
-- [The audio for this word is wrong!](#the-audio-for-this-word-is-wrong)
-- [How to import Kaishi on top of another deck](#how-to-import-kaishi-on-top-of-another-deck)
-- [The genesis of the deck](#the-genesis-of-the-deck)
-- [Translation of the deck](#translation-of-the-deck)
-- [What do I do after this deck?](#what-do-i-do-after-this-deck)
-- [Credits](#credits)
+## Giao diện
 
-## Where do I get the deck?
+**Mặt trước và mặt sau** — ảnh mẫu từ bản xem trước đã dùng để kiểm tra giao diện:
 
-You can either get the deck on the [releases](https://github.com/donkuri/Kaishi/releases/) page of this GitHub or on [AnkiWeb](https://ankiweb.net/shared/info/1196762551), provided the deck is not undergoing review. **The deck is supported on Anki 2.1.50+.**
+<img src="docs/images/typing-front.png" alt="Mặt trước: nghĩa tiếng Việt và ô nhập tiếng Nhật" width="360"> <img src="docs/images/typing-back.png" alt="Mặt sau: đáp án, hình minh họa luôn hiện và câu ví dụ" width="360">
 
-## How do I use this deck?
+**Màn hình nhỏ, chế độ tối:**
 
-For an explanation on how Kaishi fits in with learning Japanese more generally, see the [guide](https://donkuri.github.io/learn-japanese/guide/).
+<img src="docs/images/typing-mobile-dark.png" alt="Giao diện tối ở chiều rộng 320 pixel" width="280">
 
-## Other related decks
+## Tải đúng tệp
 
-ねむい made a radicals deck based on Kaishi 1.5k, linking every kanji radical found in it with the first word in Kaishi that features this radical. It also covers a few more radicals that aren't in Kaishi proper. You can **use this deck in parallel with Kaishi if you struggle with kanji**, because it introduces kanji radicals as you go, helping you break them down more efficiently. You can find the deck [here on AnkiWeb](https://ankiweb.net/shared/info/1722008986). Thank you ねむい!
+Mở [release vi-ja-typing-v1.0.0](https://github.com/havanphong784/kaishi/releases/tag/vi-ja-typing-v1.0.0), tìm phần **Assets**:
 
-## What options are available for the deck?
+| Tệp | Khi nào cần? |
+| --- | --- |
+| **`kaishi.apkg`** — khoảng 112 MiB | **Tệp cần tải để import và học bản Việt → Nhật.** |
+| `Kaishi.1.5k.v2.4.3.apkg` — khoảng 104 MiB | Gói nguồn gốc, dành cho việc dựng lại hoặc đối chiếu dữ liệu. Không cần tải nếu chỉ học bản nhập từ. |
+| `sha256sums.txt` | Mã SHA-256 để kiểm tra tệp tải về. |
+| `Source code (zip/tar.gz)` | Mã nguồn; không chứa các gói APKG. |
 
-There are multiple options you can use to change your cards. To modify them, select the Kaishi deck, click `Browse`, select any card from the deck, and click `Cards...` on the top right.
+Chỉ cần tải **kaishi.apkg** để học. Không cần Git, Python, Node.js hoặc Git LFS. Các gói APKG được đính kèm trong Releases và được bỏ qua bởi Git; clone repo sẽ không tự tải chúng.
 
-### Pitch Accent
+## Cài đặt và import
 
-The most important option is whether you would like to include pitch accent on your cards. Currently, whether one should learn pitch accent or not tends to spawn pretty heated arguments in the community. We decided to take a middle ground approach: the pitch accent data is there for you, you choose whether you want to use it. If you decide not to use it, you can always enable it later. The way you enable pitch accent is easy. Here is the card options under `Back Template` for the deck (click on the small dot above the `Search` bar.)
+Hướng dẫn chính dưới đây dành cho Anki trên máy tính. Có thể tải ứng dụng từ [trang Anki](https://apps.ankiweb.net/).
 
-```CSS
-<div lang="ja">
-{{furigana:Word Furigana}}
+1. Cài Anki và thêm bàn phím/bộ gõ tiếng Nhật cho hệ điều hành.
+2. Tải **kaishi.apkg** từ release ở trên, giữ nguyên phần mở rộng `.apkg`; không cần giải nén.
+3. Mở Anki → **File → Import** → chọn tệp vừa tải. Tên menu có thể khác theo ngôn ngữ giao diện.
+4. Hoàn tất import và mở deck **Kaishi 1.5k - Việt → Nhật (Nhập từ)**.
+5. Chọn học, thử nhập **日本語** hoặc **にほんご** khi gặp nghĩa “Tiếng Nhật”.
 
-<!-- This part enables pitch accent.
+Bạn không cần import bộ gốc trước. Bản nhập từ có tên deck, note type và GUID riêng nên có thể tồn tại cùng bộ gốc; lịch ôn của bộ gốc không được chuyển sang bản nhập từ. Lần import đầu, 1.500 thẻ bắt đầu ở trạng thái mới, theo thứ tự của dữ liệu nguồn.
 
-{{#Pitch Accent}}
-	<br><div style='font-size: 24px'>{{Pitch Accent}}</div>
-{{/Pitch Accent}} 
+Tên note type để nhận diện trong Browse: **Kaishi Việt → Nhật - Nhập từ v1**.
 
--->
+## Cách học
 
-<div style='font-size: 25px; padding-bottom:20px'>{{Word Meaning}}</div>
-<div style='font-size: 25px;'>{{furigana:Sentence Furigana}}</div>
-<div style='font-size: 25px; padding-bottom:10px'>{{Sentence Meaning}}</div>
+1. **Đọc nghĩa Việt** ở mặt trước và nhớ lại từ tiếng Nhật.
+2. Bấm vào ô nhập nếu cần, chuyển bàn phím sang tiếng Nhật và nhập **kana hoặc kanji**.
+3. Nếu nghĩa có thể chỉ nhiều từ, mở **Gợi ý** để đọc nghĩa câu ví dụ. Gợi ý chỉ mở khi bạn chọn.
+4. Khi dùng bộ gõ Nhật, **xác nhận chữ đang chọn trước**; sau đó nhấn Enter hoặc nút **Hiện đáp án / Show Answer** của Anki.
+5. Đọc kết quả **Đúng**, **Đúng · có gợi ý** hoặc **Chưa đúng**. Nếu nhập sai, câu trả lời của bạn hiện phía trên đáp án chuẩn. Nếu để trống, thẻ không hiện nhãn đúng/sai.
+6. Xem từ, cách đọc, hình minh họa và câu ví dụ; nghe lại bằng biểu tượng phát âm thanh.
+7. **Tự chọn mức đánh giá của Anki** để lên lịch ôn. Kết quả kiểm tra chữ không tự chọn nút đánh giá.
 
-{{Word Audio}}
-{{Sentence Audio}}
-<br>
-{{Picture}}
+Các nút **Again / Hard / Good / Easy** phản ánh việc bạn có nhớ được từ và mức độ khó khi nhớ lại. Nếu đã xem gợi ý hoặc chỉ đoán đúng, hãy cân nhắc điều đó khi tự đánh giá; không chỉ dựa vào nhãn “Đúng”.
 
-{{#Notes}}
-	<br>
-	<div style="font-size: 20px; padding-top:12px">Note: {{Notes}}</div>
-{{/Notes}}
+## Quy tắc kiểm tra đáp án
 
-<!-- This part enables pitch accent notes.
+Với thẻ có từ đích **日本語**, cách đọc **にほんご**:
 
-{{#Pitch Accent Notes}}
-<div style="font-size: 20px; width: fit-content; max-width:40vw; margin: auto">
-	<details><summary>Pitch Accent Notes</summary>
-		<br>{{Pitch Accent Notes}}
-	</details>
-</div>
-{{/Pitch Accent Notes}}
+| Bạn nhập | Kết quả | Giải thích |
+| --- | --- | --- |
+| `日本語` | Đúng | Khớp từ đích trong trường Word. |
+| `にほんご` | Đúng | Khớp trường Word Reading. |
+| `ニホンゴ` hoặc `ﾆﾎﾝｺﾞ` | Đúng | Katakana và dạng nửa chiều rộng được chuẩn hóa để đối chiếu. |
+| ` にほんご ` | Đúng | Bỏ qua khoảng trắng đầu/cuối. |
+| `nihongo` | Chưa đúng | Không chuyển romaji thành kana. Hãy dùng bộ gõ tiếng Nhật. |
+| `にほんこ` hoặc `にほんごう` | Chưa đúng | Không bỏ qua lỗi dấu đục, âm dài hoặc chữ nhỏ. |
+| Bỏ trống | Không hiện nhãn | Vẫn xem được đáp án và tự đánh giá. |
 
--->
+Bộ kiểm tra dùng chuẩn hóa Unicode **NFKC**, bỏ khoảng trắng đầu/cuối và đổi katakana tương ứng sang hiragana. Nó **không** tự chấp nhận từ đồng nghĩa, mọi cách viết khác của một từ, câu đầy đủ thay cho từ, hoặc khoảng trắng chèn giữa các chữ.
 
-</div>
-```
+Nếu một nghĩa Việt có nhiều đáp án hợp lý, hãy xem ngữ cảnh, đối chiếu từ đích và tự đánh giá. Đây là phép so khớp văn bản với hai trường dữ liệu, không phải công cụ hiểu và chấm mọi câu trả lời tiếng Nhật.
 
-To enable pitch accent, you simply need to take out all the `<!--` and `-->` parts which represent comments, like so: 
+## Cập nhật và giữ lịch ôn
 
-```CSS
-<div lang="ja">
-{{furigana:Word Furigana}}
+Phần này áp dụng khi cập nhật **bản nhập từ hiện có** bằng gói được làm từ cùng note type và định danh thẻ, đặc biệt các bản chỉ thay giao diện bằng `--refresh-design`.
 
-{{#Pitch Accent}}
-	<br><div style='font-size: 24px'>{{Pitch Accent}}</div>
-{{/Pitch Accent}} 
+1. Sao lưu collection trong Anki trước khi cập nhật, nhất là khi đã tự sửa trường dữ liệu hoặc template. Nếu muốn sao lưu cả hình và âm thanh, hãy export gói collection có kèm media.
+2. Tải tệp cập nhật từ Releases và **import lại vào profile đang học**.
+3. **Không xóa deck trước khi import**. Tránh đổi note type, xóa các trường hoặc tự tạo lại thẻ nếu mục tiêu là giữ định danh.
+4. Kiểm tra một vài thẻ: giao diện, nội dung, số thẻ và lịch ôn.
 
-<div style='font-size: 25px; padding-bottom:20px'>{{Word Meaning}}</div>
-<div style='font-size: 25px;'>{{furigana:Sentence Furigana}}</div>
-<div style='font-size: 25px; padding-bottom:10px'>{{Sentence Meaning}}</div>
+Đã kiểm tra việc import gói cập nhật giao diện giữ nguyên note, thẻ và lịch ôn của thẻ đã học; import lặp lại cùng gói không tạo thêm bản trùng.
 
-{{Word Audio}}
-{{Sentence Audio}}
-<br>
-{{Picture}}
+Nếu bạn đã tùy chỉnh template hoặc sửa bản dịch ngay trong Anki, hãy giữ bản sao những thay đổi đó: thao tác cập nhật có thể thay nội dung/template theo lựa chọn import. Không suy rộng kết quả kiểm thử giao diện thành bảo đảm cho mọi bản dựng lại hoặc mọi thay đổi cấu trúc.
 
-{{#Notes}}
-	<br>
-	<div style="font-size: 20px; padding-top:12px">Note: {{Notes}}</div>
-{{/Notes}}
+## Điện thoại và AnkiWeb
 
-{{#Pitch Accent Notes}}
-<div style="font-size: 20px; width: fit-content; max-width:40vw; margin: auto">
-	<details><summary>Pitch Accent Notes</summary>
-		<br>{{Pitch Accent Notes}}
-	</details>
-</div>
-{{/Pitch Accent Notes}}
+- Có thể import trên máy tính rồi dùng chức năng đồng bộ của Anki để chuyển bộ thẻ sang thiết bị khác; cần đồng bộ đầy đủ cả media. Xem [hướng dẫn đồng bộ](https://docs.ankiweb.net/syncing.html).
+- AnkiDroid và AnkiMobile **chưa được kiểm thử trực tiếp trong đợt kiểm tra của dự án**. Trước khi học nhiều, hãy thử ô nhập, bộ gõ Nhật, gợi ý, kết quả đối chiếu và âm thanh trên thiết bị của bạn. Một số ứng dụng có thiết lập riêng cho cách nhập đáp án.
+- **AnkiWeb không hỗ trợ ô nhập đáp án gốc như ứng dụng Anki.** Không dùng website AnkiWeb để đánh giá khả năng hoạt động của chế độ nhập từ này. Xem [giới hạn của tính năng nhập đáp án](https://docs.ankiweb.net/templates/fields.html#checking-your-answer).
+- Sau khi gói và media đã nằm trên thiết bị, việc hiển thị thẻ và so đáp án không gọi dịch vụ mạng. Tải và đồng bộ vẫn cần kết nối.
 
-</div>
-```
+## Xử lý lỗi thường gặp
 
-**To see how pitch accent notation works, please see [this issue](https://github.com/donkuri/Kaishi/issues/104#issuecomment-3171889366)**.
+| Hiện tượng | Cách kiểm tra và xử lý |
+| --- | --- |
+| Clone repo nhưng không có `kaishi.apkg` | Tải tệp ở **Releases → Assets**; tệp lớn không nằm trong Git. |
+| Vẫn thấy bộ thẻ Nhật → Anh hoặc chỉ lật thẻ | Kiểm tra đã tải đúng `kaishi.apkg` và đang học deck **Việt → Nhật (Nhập từ)**, không phải bộ gốc. |
+| Không gõ được tiếng Nhật, nhập `nihongo` bị sai | Chuyển sang bộ gõ tiếng Nhật và xác nhận chữ đã chuyển đổi trước khi hiện đáp án. |
+| Không thấy ô nhập trong Browse/Preview | Hãy thử ở **màn hình học** của Anki; ô nhập gốc không hiển thị trong một số màn hình xem trước. |
+| Không thấy ô nhập khi học | Kiểm tra đúng note type, môi trường học, thiết lập nhập đáp án của ứng dụng và việc template còn `{{type:Word}}`. |
+| Đã nhập kana nhưng vẫn báo sai | So lại Word Reading, dấu đục, âm dài và chữ nhỏ; kiểm tra xem ứng dụng có đang chỉ hiện so sánh gốc theo Word hay không. |
+| Không có nhãn Đúng/Chưa đúng | Câu trả lời trống sẽ ẩn nhãn. Nếu hiện so sánh ký tự gốc thay vì nhãn, phần JavaScript có thể không chạy trong môi trường đó. |
+| Hình hoặc âm thanh bị thiếu | Nếu học trên máy đã import trực tiếp, thử import lại gói đầy đủ. Nếu qua đồng bộ, đợi media đồng bộ xong; trên máy tính có thể dùng **Tools → Check Media** để kiểm tra. Không xóa media khi chưa hiểu báo cáo. |
+| Hình vẫn phải bấm mở | Kiểm tra đang dùng template của bản nhập từ đã làm mới; hình mặt sau phải hiện trực tiếp. Chỉ phần Gợi ý ở mặt trước dùng đóng/mở. |
+| Cập nhật nhưng giao diện chưa đổi | Xác nhận đúng profile/deck và kiểm tra lựa chọn cập nhật note type khi import. Nếu đã sửa cấu trúc, sao lưu rồi đối chiếu template với mã nguồn. |
+| Nghĩa Việt chưa tự nhiên hoặc chưa đúng ngữ cảnh | Gửi issue kèm từ, câu Nhật, nghĩa đang có và cách sửa đề xuất; có thể tạm sửa hai trường nghĩa Việt trong Browse. |
 
-### Minor options
+Mẫu dùng JavaScript cục bộ để chấp nhận cả kana/kanji. Nếu phần này không chạy, so sánh gốc của Anki vẫn dựa vào **Word**; khi đó khả năng chấp nhận cách đọc hoặc hiển thị trạng thái có thể khác.
 
-There are a couple of minor options you can modify.
+## Mã nguồn và tùy chỉnh
 
-#### Furigana
-If you would like to take out furigana, simply take out the `furigana:` parts of the back template.
+~~~text
+.
+├── README.md                         # Hướng dẫn tải và học
+├── README-kaishi-nhap-tu.md           # Hướng dẫn dựng, sửa và kiểm tra
+├── scripts/
+│   ├── build_typing_deck.py           # Dựng mới hoặc cập nhật giao diện
+│   ├── validate_typing_deck.py        # Kiểm tra dữ liệu bằng Anki
+│   └── validate_typing_ui.cjs         # Kiểm tra giao diện bằng Playwright
+├── templates/vi-ja-typing/
+│   ├── front.html                    # Mặt trước
+│   ├── back.html                     # Mặt sau
+│   └── style.css                     # Kiểu hiển thị
+├── translations/vi.tsv               # Nghĩa từ và câu của 1.500 mục
+└── docs/
+    ├── images/                       # Ảnh minh họa giao diện
+    └── README.upstream.md            # README gốc và ghi công
+~~~
 
-#### Other card options
+Chỉ người muốn thay dữ liệu hoặc giao diện mới cần dựng lại. Xem **[hướng dẫn kỹ thuật](README-kaishi-nhap-tu.md)** để cài môi trường, tải gói nguồn, sửa TSV/template, dùng `--refresh-design` và kiểm tra trước khi import.
 
-You could entirely change the type of cards you want to see. Here is the `Front Template` of Kaishi 1.5k:
+**Không dùng cách dựng mới để thay cho quy trình cập nhật giao diện cần giữ định danh.** Script dựng mới tạo note type/thẻ trong collection mới; chế độ cập nhật giao diện mới giữ định danh của gói nhập từ đầu vào.
 
-```CSS
-<div lang="ja">
-{{Word}}
-<div style='font-size: 20px;'>{{Sentence}}</div>
-</div>
-```
+## Phạm vi kiểm thử và giới hạn
 
-As you can see, we only have the word and the sentence. If you would like *sentence* cards, simply take out the `{{Word}}` part, or put `Sentence` inside instead and take out the rest. If you would like *word* cards, simply take out the `<div style='font-size: 20px;'>{{Sentence}}</div>` part. If instead you would like *audio* cards, take out everything and add `{{Word Audio}}`, `{{Sentence Audio}}` or both if you would like both.
+Môi trường đã dùng: **Anki/aqt 26.09.4**, **Python 3.13.18** và kiểm tra trình duyệt bằng **Playwright 1.62.1 + Chromium**. Đây là thông tin về môi trường đã kiểm tra, không phải cam kết tương thích với mọi phiên bản hoặc mọi ứng dụng Anki.
 
-#### Changing the fonts, font size or other styling options
+- Đủ 1.500 note/thẻ, render được tất cả; thẻ mới chưa có lịch sử học.
+- Giữ thứ tự nguồn, trường dữ liệu và bản dịch; so khớp nội dung của **4.354 tệp media** với nguồn.
+- Kiểm tra SQLite, import cùng bộ gốc và import lặp lại không sinh thẻ trùng.
+- Kiểm tra cập nhật từ gói nhập từ trước đó có giữ định danh và lịch ôn.
+- **31 kiểm tra giao diện**: kana/kanji, chuẩn hóa Unicode, đáp án sai/trống, fallback, xử lý sự kiện bộ gõ, gợi ý, ảnh luôn hiện và không tràn ngang ở chiều rộng 320/760 px trong chế độ sáng/tối.
 
-Here is the `Styling` template of Kaishi 1.5k:
+Các kiểm tra trình duyệt không thay cho thử nghiệm trên mọi bộ gõ hoặc thiết bị thật. Bảng nghĩa Việt là dữ liệu hiện có trong dự án, **chưa phải một đợt biên tập lại toàn bộ bản dịch**. Ảnh được giữ từ nguồn nên có thể không diễn tả trọn nghĩa của từng từ.
 
-```CSS
-.card {
- font-family: "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", "Noto Sans JP", Osaka, "メイリオ", Meiryo, "ＭＳ Ｐゴシック", "MS PGothic", "MS UI Gothic", sans-serif;
- font-size: 44px;
- text-align: center;
-}
+## Nguồn và ghi công
 
-img {
-max-width: 300px;
-max-height: 250px;
-}
+- Dữ liệu nền: **[Kaishi 1.5k](https://github.com/donkuri/Kaishi)**, gói v2.4.3.
+- Bản dịch nghĩa Việt: bảng `translations/vi.tsv` được đưa vào dự án cùng bộ dựng.
+- Các tác giả, người hiệu đính, nguồn hình và công cụ tạo dữ liệu gốc được giữ nguyên trong **[README gốc](docs/README.upstream.md#credits)**. Tài liệu đó được lưu để tham khảo bộ thẻ gốc; hướng dẫn sử dụng bản nhập từ nằm ở trang này.
 
-.mobile img {
-max-width: 50vw;
-}
-
-/* This part defines the bold color. */
-b{color: #5586cd}
-```
-
-You can find the various styling options [here](https://docs.ankiweb.net/templates/styling.html). As you can see, Kaishi 1.5k uses very little options in the style tab directly. You can change the `font-family` option to get different fonts, `font-size` to change the font size and `text-align` to change the alignment of the text, for instance if you'd like the text to be left aligned. By default, Kaishi 1.5k colors **bold** words. The option to change this is `b{color: }` as you can see above. Simply put a hexcode or a color name like `red` to get that color instead. If you would like no color, simply take out the whole `b{color: }` part.
-
-#### Showing furigana on hover/tap
-
-This can be done following [this thread](https://github.com/donkuri/kaishi/issues/154).
-
-## I don't like having sentences always on!
-
-Some people would prefer not always seeing the sentence in front. This is totally valid as some people end up only memorizing the sentences. The reason is here is to give you context as meaning is always found in context. If you would like, you can modify your front and styling template following [the comment on this issue](https://github.com/donkuri/kaishi/issues/131#issuecomment-3968847411) to blur them. Thank you [Hit2Skill](https://github.com/Hit2Skill) for the idea!
-
-## The audio for this word is wrong!
-
-Certain words such as 次 (つぎ) and あげる have been reported as having "wrong" audio. This is because beginners often do not hear (and are not aware) of Japanese nasalization, where /g/ sounds can sound closer to /n/. Please see [this video](https://www.youtube.com/watch?v=xpzpbuFHVVU) for an explanation of how this works. **Unfortunately, better audio in the form of non-nasalized versions of these words is often not directly available.**
-
-## How to import Kaishi on top of another deck
-
-If you already started Core2k or Tango N4-N5 (or some other similar deck) and you would like to switch to Kaishi 1.5k, you can follow these steps written by [Kuuube](https://github.com/Kuuuube).
-
-1. Import Kaishi normally with the .apkg file.
-2. Go to `File > Export...` and export the Kaishi deck using `Notes in Plain Text (.txt)`. Leave all other settings default.
-3. Delete the Kaishi deck.
-4. Select the deck you want to import Kaishi on top of, select `Browse`, click any card, press `ctrl + a`, and select `Notes > Change Note Type...` on the top left menu. Make sure all notes you selected are of the same note type or else `Notes > Change Note Type...` may not show up.
-5. Change to the `Kaishi 1.5k` note type. Make sure the `Word` field in the `New` column shows the field your deck uses for the word next to it.
-    If you don't intend to delete any cards from your current deck that are not in Kaishi, make sure your other fields are lined up to the correct places too. Otherwise you can use the defaults and click `Save`.
-6. Import the Kaishi .txt file exported in step 2.
-7. When importing, make sure the Notetype is set to `Kaishi 1.5k` and the Deck is set to the deck you want to import on top of. 
-  If you intend on deleting cards not in Kaishi, add the tag `Kaishi` in the `Tag all notes` option.
-8. Click `Import`.
-9. To delete cards not in Kaishi, select your deck, click `Browse`, select your deck in left menu, append ` -tag:Kaishi` to the search bar, select any card, press `ctrl + a`, on the top left menu and go to `Notes > Delete`.
-
-**If you're importing on top of Core 2.3k, please see [this](https://github.com/Manhhao/anki.transfer-review-history).**
-
-## I don't like the images!
-
-That's fair. Finding 1500 consistent and free pictures to use for the deck was a tremendous challenge (thank you again for this [liarbeast](https://github.com/liarbeast)!). As a result, a bunch of pictures do not align perfectly with the sentence or the word. That's valid criticism, and if you would like to take the picture out, here's what you should do. Open up Cards...` after clicking on a Kaishi card in the browser. Look for the `Back` template. In it, you will find `{{Picture}}`. Simply take it out. Alternatively, just replace everything with the following:
-
-```html
-<div lang="ja">
-{{furigana:Word Furigana}}
-
-<!-- This part enables pitch accent.
-
-{{#Pitch Accent}}
-	<br><div style='font-size: 24px'>{{Pitch Accent}}</div>
-{{/Pitch Accent}} 
-
--->
-
-<div style='font-size: 25px; padding-bottom:20px'>{{Word Meaning}}</div>
-<div style='font-size: 25px;'>{{furigana:Sentence Furigana}}</div>
-<div style='font-size: 25px; padding-bottom:10px'>{{Sentence Meaning}}</div>
-
-{{Word Audio}}
-{{Sentence Audio}}
-<br>
-
-{{#Notes}}
-	<br>
-	<div style="font-size: 20px; padding-top:12px">Note: {{Notes}}</div>
-{{/Notes}}
-
-<!-- This part enables pitch accent notes.
-
-{{#Pitch Accent Notes}}
-<div style="font-size: 20px; width: fit-content; max-width:40vw; margin: auto">
-	<details><summary>Pitch Accent Notes</summary>
-		<br>{{Pitch Accent Notes}}
-	</details>
-</div>
-{{/Pitch Accent Notes}}
-
--->
-
-</div>
-```
-
-## The genesis of the deck
-
-This deck has its origin in a discussion between Tyogin and myself in the [TMW discord server](https://learnjapanese.moe/join/). We were both lamenting the fact that the popular beginner decks at the time had annoying flaws. Beginners kept getting confused when using Core 2k and Tango due to various issues. Tango had some obscure words in it such as ナンプラー which is a Thai fish sauce and many people weren't really interested in all the basic phrases and country names taking up such a large amount of the deck. The deck's fields were formatted terribly which made it impossible to use the deck in a different way than was originally intended, which was sentence cards. Core 2k on the other hand was modular, but had multiple mistranslations, missing or unrelated pictures and some of the sentences weren't very useful, sometimes not even reflecting the meaning of the word used.
-
-Both of these issues were annoying enough that we would get beginners asking questions about it every two weeks. Tyogin proposed we fix the issue ourselves and a small team was assembled to fix these issues. We mostly took data from Core2k, Core10k, Tango N4 and Tango N5. We then combined the data, sorted the words by frequency using various Yomichan/Yomitan frequency dictionaries and selected around 1500 words. We then fixed the translations for each word, chose the best sentence for each word and fixed the sentence if it needed fixing. We had to fix roughly 120 sentences out of the 1500 we chose. Following this, we obtained both pitch accent data and word audio for words that were missing proper audio from [AJT Japanese](https://ankiweb.net/shared/info/1344485230), and a team of two people (Karifurai and cindsa) verified the pitch accent data. They also added pitch accent notes for words that needed it. We then cropped silent parts in the audio and normalized the audio level between the various files. On top of that, we also produced furigana from AJT Japanese for the words and the sentences. After this, we designed a basic hint targeted sentences card CSS to be used on the default version of the deck. Finally, multiple people proofread the deck to make sure we had as few errors as possible.
-
-Kaishi, written 開始 means "start, beginning". We thought this fit properly so we decided on this name. Hopefully, this deck will be a wonderful start to your Japanese learning journey.
-
-## What do I do after this deck?
-
-[Start mining](https://donkuri.github.io/learn-japanese/guide/#consuming-native-content) if you haven't already. See [this](https://github.com/donkuri/japanese-resources/?tab=readme-ov-file#mining) for a list of mining notetypes.
-
-## Translation of the deck
-
-If you are interested in translating the deck in your native language, please make an issue on [the GitHub tracker](https://github.com/donkuri/Kaishi/issues). The deck has already been translated in **[Russian](https://github.com/NeonGooRoo/KaishiRu)**, **[Indonesian](https://ankiweb.net/shared/info/1512066033)**, **[Vietnamese](https://github.com/duy103zxc/kaishi-vi/releases)**, **[Ukrainian](https://github.com/maksiksq/KaishiUa)**, **[Brazilian Portuguese](https://github.com/nonsolvent/Kaishi-pt-BR)**, **[Spanish](https://github.com/Dogi5/Kaishi-ESP)**, **[Mandarin](https://github.com/maimemo/kaishi-zh-cn/)**, **[French](https://github.com/khmskhmskhms/kaishi-FR)**, **[Arabic](https://github.com/kaihouguide/kaishi-arabic)**, **[German](https://github.com/Yukitoki97900/Kaishi-1.5K-German-Version)** and **[Turkish](https://github.com/ED1343/kaishi-tr)**.
-
-## Credits
-
-This deck was made with the help of these people:
-
-[栗](https://github.com/donkuri/) - main architect, all technical aspects, translations, proofreading
-
-Tyogin - main architect, reordered the first 200 cards, changed the sentences, proofreading
-
-shoui - proofreading the entire deck, fixed translations
-
-Julian - helped add notes and checked some sentence translations
-
-karifurai - verified the pitch accent for the first 750 cards and added pitch notes
-
-cindsa - verified the pitch accent for the last 750 cards and added pitch notes
-
-[Kuuube](https://github.com/Kuuuube) - suggested the use of FFmpeg, wrote the transferring cards to Kaishi 1.5k section above
-
-[stephenmk](https://github.com/stephenmk) - ran the Jmdict Furigana tool on Kaishi 1.5k to fix furigana, see v1.3.0
-
-[Kaanium](https://github.com/kaanium) - helped make a script to convert the deck to the writing version
-
-[Lars](https://github.com/liarbeast) - added pictures from [irasutoya](https://www.irasutoya.com/)
-
-These tools were used in the creation of the deck:
-
-[AJT Japanese](https://github.com/Ajatt-Tools/Japanese) - pitch accent, furigana and some of the audio were generated using this add-on
-
-[FFmpeg](https://ffmpeg.org/) - used to take out some silent parts in various audio files
-
-[Tenacity](https://tenacityaudio.org/) - used to edit clipping sounds in various audio files
-
-We also got various ideas from multiple members of the TMW discord server, including the name of the deck itself. The sentences themselves come from various Core decks found on Ankiweb.
-
-
-
-
+Tài liệu Anki tham khảo: [import gói thẻ](https://docs.ankiweb.net/importing/packaged-decks.html), [nhập và đối chiếu đáp án](https://docs.ankiweb.net/templates/fields.html#checking-your-answer), [sao lưu](https://docs.ankiweb.net/backups.html).
